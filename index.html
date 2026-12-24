@@ -4,12 +4,19 @@ title: Vaibhav Nagar
 excerpt: Machine learning and generative AI engineer interested in multimodal GeoAI foundation models.
 ---
 
-<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
-  <i class="fa fa-moon-o" aria-hidden="true"></i>
-</button>
+<div class="theme-picker">
+  <label for="theme-select">Theme</label>
+  <select id="theme-select" aria-label="Choose color theme">
+    <option value="light">Light</option>
+    <option value="dark">Dark</option>
+    <option value="system">System</option>
+  </select>
+</div>
 
 <header class="blog-header profile-header">
+  <p class="eyebrow">Machine learning · Generative AI · GeoAI</p>
   <h1 class="blog-title">{{ site.title }}</h1>
+  <h2 class="blog-description">{{ site.subtitle }}</h2>
   <p class="profile-location">{{ site.location }}</p>
   <div class="custom-links" aria-label="Contact and profile links">
     {% for social in site.social %}
@@ -69,14 +76,6 @@ excerpt: Machine learning and generative AI engineer interested in multimodal Ge
           <ul>
             <li>Implemented features, generated tests, and refactored code across GitHub repositories through multi-turn LLM coding sessions in Linux-based tmux workflows.</li>
             <li>Assessed agentic coding workflows, evaluating tool calls, multi-step reasoning, and generated code for correctness and execution quality.</li>
-          </ul>
-        </div>
-      </article>
-      <article class="resume-entry">
-        <p class="resume-date">June 2025 – July 2025 · Remote</p>
-        <div>
-          <h4>LLM Prompt Engineer <span>Turing</span></h4>
-          <ul>
             <li>Optimized prompts using RLHF, evaluating 500+ prompt-response pairs for quantitative aptitude on charts from research papers.</li>
             <li>Developed Chain of Thought prompting frameworks to improve multi-step reasoning accuracy on complex problems.</li>
           </ul>
@@ -101,7 +100,7 @@ excerpt: Machine learning and generative AI engineer interested in multimodal Ge
         <p class="resume-date">August 2022 – June 2024</p>
         <div>
           <h4>M.Tech, Remote Sensing and GIS</h4>
-          <p>National Institute of Technology Warangal · CGPA 8.1/10</p>
+          <p>National Institute of Technology Warangal</p>
         </div>
       </article>
       <article class="resume-entry">
@@ -138,7 +137,7 @@ excerpt: Machine learning and generative AI engineer interested in multimodal Ge
     <p>Have a project or research idea in machine learning, generative AI, or GeoAI? I’d be happy to hear about it.</p>
     <div class="contact-actions">
       <a class="button" href="mailto:vaibnag11@gmail.com">Email me</a>
-      <a class="text-link" href="https://drive.google.com/file/d/1bwIeSQHk-TVVePtfB5hJhMy81iavOCYt/view?usp=drive_link" target="_blank" rel="noreferrer">Download résumé <i class="fa fa-download" aria-hidden="true"></i></a>
+      <a class="text-link" href="{{ '/Vaibhav_Nagar_resume.pdf' | relative_url }}" target="_blank" rel="noreferrer">Download résumé <i class="fa fa-download" aria-hidden="true"></i></a>
     </div>
   </section>
 </main>
