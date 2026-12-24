@@ -36,27 +36,40 @@
     }
   }
 
-  function onThemeChange(event) {
-    var select = event.currentTarget;
-    applyPreference(select.value);
-    savePreference(select.value);
-  }
-
   applyPreference(readPreference());
 
   document.addEventListener("DOMContentLoaded", function () {
-    var select = document.getElementById("theme-select");
-    if (!select) {
+    var toggle = document.getElementById("theme-toggle");
+    if (!toggle) {
       return;
     }
 
-    select.value = preference;
-    select.addEventListener("change", onThemeChange);
+    function updateToggle() {
+      var dark = root.dataset.theme === "dark";
+      var label = dark ? "Switch to light theme" : "Switch to dark theme";
+      toggle.setAttribute("aria-label", label);
+      toggle.setAttribute("title", label);
+      toggle.innerHTML = '<i class="fa ' + (dark ? "fa-sun-o" : "fa-moon-o") + '" aria-hidden="true"></i>';
+    }
+
+    updateToggle();
+    toggle.addEventListener("click", function () {
+      var next = root.dataset.theme === "dark" ? "light" : "dark";
+      applyPreference(next);
+      savePreference(next);
+      updateToggle();
+    });
   });
 
   function onSystemThemeChange() {
     if (preference === "system") {
       applyPreference("system");
+      var toggle = document.getElementById("theme-toggle");
+      if (toggle) {
+        toggle.setAttribute("aria-label", root.dataset.theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+        toggle.setAttribute("title", root.dataset.theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+        toggle.innerHTML = '<i class="fa ' + (root.dataset.theme === "dark" ? "fa-sun-o" : "fa-moon-o") + '" aria-hidden="true"></i>';
+      }
     }
   }
 

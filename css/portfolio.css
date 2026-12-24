@@ -57,41 +57,48 @@ select:focus-visible {
   outline-offset: 3px;
 }
 
-.theme-picker {
+.theme-toggle {
   position: fixed;
   top: 16px;
   right: 20px;
   z-index: 20;
-  display: flex;
+  display: grid;
+  width: 44px;
+  height: 44px;
   align-items: center;
-  gap: 8px;
-  padding: 6px 7px 6px 12px;
+  justify-items: center;
+  padding: 0;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 50%;
   background: var(--surface);
   background: color-mix(in srgb, var(--surface) 92%, transparent);
+  color: var(--ink);
+  font-size: 17px;
   box-shadow: var(--shadow);
   backdrop-filter: blur(12px);
-}
-
-.theme-picker label {
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.theme-picker select {
-  min-width: 82px;
-  padding: 5px 28px 5px 9px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--ink);
-  font: inherit;
-  font-size: 13px;
   cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  transform: rotate(-8deg);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* The remote theme adds a feed subscription link beneath the page content. */
+footer .subscribe,
+footer [class*="subscribe"],
+footer a[href*="subscribe"],
+footer a[href*="/feed.xml"],
+footer a[href*="feed.xml"] {
+  display: none !important;
 }
 
 .profile-header {
@@ -392,17 +399,9 @@ select:focus-visible {
 }
 
 @media (max-width: 600px) {
-  .theme-picker {
+  .theme-toggle {
     top: 10px;
     right: 10px;
-  }
-
-  .theme-picker label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
   }
 
   .profile-header {
