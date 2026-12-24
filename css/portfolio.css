@@ -1,27 +1,136 @@
-.logo-readium.vn-logo {
-  display: grid;
-  place-items: center;
-  background: #286654;
-  color: #fff;
-  font-family: "Open Sans", Arial, sans-serif;
-  font-size: 14px;
-  font-weight: 700;
-  text-decoration: none;
+:root {
+  color-scheme: light;
+  --page: #f7f8f5;
+  --surface: #ffffff;
+  --ink: #202720;
+  --muted: #667069;
+  --line: #dce2dc;
+  --accent: #286654;
+  --accent-soft: #dcebe5;
+  --shadow: 0 14px 40px rgba(31, 49, 40, 0.08);
 }
 
-.logo-readium.vn-logo:hover {
-  background: #1e5042;
-  color: #fff;
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #111713;
+  --surface: #18201b;
+  --ink: #edf3ef;
+  --muted: #aab5ae;
+  --line: #303b34;
+  --accent: #71bea5;
+  --accent-soft: #213c32;
+  --shadow: 0 14px 40px rgba(0, 0, 0, 0.24);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+body,
+.portfolio-content {
+  font-family: "Open Sans", Arial, sans-serif;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+a:hover {
+  color: var(--ink);
+}
+
+a:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.theme-picker {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 7px 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+}
+
+.theme-picker label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.theme-picker select {
+  min-width: 82px;
+  padding: 5px 28px 5px 9px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.profile-header {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 78px 24px 52px;
+  text-align: center;
+}
+
+.profile-header .eyebrow {
+  margin: 0 0 16px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.profile-header .blog-title {
+  margin: 0;
+  color: var(--ink);
+  font-family: "Linux Libertine", Georgia, serif;
+  font-size: clamp(46px, 7vw, 72px);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1;
 }
 
 .profile-header .blog-description {
-  margin-bottom: 0;
+  margin: 14px 0 0;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.45;
 }
 
 .profile-location {
-  margin: 2px 0 18px;
-  color: #777;
-  text-align: center;
+  margin: 5px 0 0;
+  color: var(--muted);
   font-size: 14px;
 }
 
@@ -29,143 +138,312 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  margin-bottom: 42px;
-  font-size: 20px;
+  gap: 15px;
+  margin: 21px 0 0;
+  font-size: 19px;
 }
 
 .profile-header .custom-links a {
-  color: #999;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
 }
 
 .profile-header .custom-links a:hover {
-  color: #333;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .social-separator {
-  color: #ccc;
-  font-size: 16px;
+  display: none;
 }
 
-.portfolio-content .index-headline:first-child {
-  border-top: 0;
+.portfolio-content {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 24px 76px;
 }
 
-.portfolio-content .portfolio-article {
-  padding: 22px 0;
+.portfolio-section {
+  padding: 42px 0;
+  border-top: 1px solid var(--line);
 }
 
-.portfolio-content .post-excerpt.portfolio-copy {
-  font-size: 17px;
-  line-height: 1.55;
+.portfolio-section > h2 {
+  margin: 0 0 24px;
+  color: var(--ink);
+  font-family: "Linux Libertine", Georgia, serif;
+  font-size: clamp(30px, 5vw, 39px);
+  font-weight: 400;
+  line-height: 1.2;
 }
 
-.portfolio-copy p {
+.about-section p,
+.contact-section p {
+  max-width: 700px;
   margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.75;
 }
 
-.portfolio-copy p:last-child {
+.about-section p:last-child,
+.contact-section p:last-child {
   margin-bottom: 0;
 }
 
-.portfolio-content .project-entry .post-title {
-  font-size: 25px;
+.project-entry {
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
 }
 
-.entry-type,
-.entry-detail {
-  margin: 8px 0 0;
-  color: #999;
-  font-size: 14px;
+.project-entry:first-of-type {
+  padding-top: 4px;
+  border-top: 0;
 }
 
-.entry-detail a {
-  color: #777;
+.project-entry:last-child {
+  padding-bottom: 0;
 }
 
-.resume-section {
-  padding: 20px 0 6px;
-  border-bottom: 1px solid #f2f2f0;
+.project-entry .post-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
 }
 
-.resume-heading {
-  margin: 0 0 8px;
-  font-size: 21px;
-}
-
-.resume-entry,
-.skills-list > div {
-  display: grid;
-  grid-template-columns: 155px minmax(0, 1fr);
-  gap: 18px;
-  padding: 14px 0;
-  border-top: 1px solid #eee;
-}
-
-.resume-date {
-  margin: 2px 0 0;
-  color: #999;
-  font-size: 13px;
-}
-
-.resume-entry h3 {
+.project-entry .post-title {
   margin: 0;
-  font-size: 17px;
+  color: var(--ink);
+  font-family: "Linux Libertine", Georgia, serif;
+  font-size: 23px;
+  font-weight: 400;
   line-height: 1.35;
 }
 
-.resume-entry h3 span {
-  color: #888;
+.project-entry .post-title a {
+  text-decoration: none;
+}
+
+.entry-type {
+  flex: 0 0 auto;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.project-entry > p {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.project-entry .entry-detail {
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.resume-group {
+  margin-top: 34px;
+}
+
+.resume-group:first-of-type {
+  margin-top: 0;
+}
+
+.resume-group > h3 {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.resume-entry {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 24px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+
+.resume-date {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.resume-entry h4 {
+  margin: 0;
+  color: var(--ink);
+  font-family: "Linux Libertine", Georgia, serif;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.resume-entry h4 span {
+  color: var(--muted);
+  font-family: "Open Sans", Arial, sans-serif;
+  font-size: 13px;
   font-weight: 400;
 }
 
 .resume-entry p,
-.resume-entry ul,
-.skills-list dd,
-.certification-list {
-  margin: 6px 0 0;
-  color: #666;
+.resume-entry ul {
+  margin: 7px 0 0;
+  color: var(--muted);
   font-size: 14px;
-  line-height: 1.55;
+  line-height: 1.65;
 }
 
 .resume-entry ul {
-  padding-left: 18px;
+  padding-left: 19px;
 }
 
 .resume-entry li + li {
-  margin-top: 5px;
+  margin-top: 6px;
 }
 
 .skills-list {
   margin: 0;
 }
 
+.skills-list div {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 24px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
 .skills-list dt {
-  font-size: 14px;
+  color: var(--ink);
+  font-size: 13px;
   font-weight: 700;
 }
 
 .skills-list dd {
   margin: 0;
+  color: var(--muted);
+  font-size: 14px;
 }
 
 .certification-list {
-  padding-left: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.certification-list li + li {
-  margin-top: 6px;
+.certification-list li {
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
 }
 
-@media only screen and (max-width: 600px) {
-  .resume-entry,
-  .skills-list > div {
-    grid-template-columns: 1fr;
-    gap: 3px;
+.contact-section {
+  padding-bottom: 8px;
+}
+
+.contact-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--page);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--ink);
+  color: var(--page);
+}
+
+.text-link {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .theme-picker {
+    top: 10px;
+    right: 10px;
   }
 
-  .profile-header .custom-links {
-    margin-bottom: 32px;
+  .theme-picker label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .profile-header {
+    padding: 74px 20px 42px;
+  }
+
+  .portfolio-content {
+    padding: 0 20px 52px;
+  }
+
+  .portfolio-section {
+    padding: 34px 0;
+  }
+
+  .project-entry .post-header {
+    display: block;
+  }
+
+  .entry-type {
+    margin-top: 7px;
+  }
+
+  .resume-entry,
+  .skills-list div {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+
+  .resume-entry {
+    padding: 16px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
   }
 }
